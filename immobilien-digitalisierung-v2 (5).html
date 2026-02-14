@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImmoDigital Pro - Digitalisierung für die Immobilienwirtschaft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --secondary: #00D4AA;
+            --text-dark: #1A1A2E;
+            --text-medium: #4A5568;
+            --text-light: #718096;
+            --bg-light: #F7FAFC;
+            --bg-white: #FFFFFF;
+            --border: #E2E8F0;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+        }
+
+        /* Smooth transitions for all interactive elements */
+        * {
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* SVG Gradient Definition */
+        svg defs {
+            display: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: slideDownSmooth 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideDownSmooth {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            background: rgba(255, 255, 255, 0.99);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-medium);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white !important;
+            padding: 0.65rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            padding: 0.65rem 1.5rem;
+            border-radius: 8px;
+            border: 2px solid var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+
+        .btn-secondary:hover::before {
+            left: 0;
+        }
+
+        .btn-secondary:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 72px;
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, #F7FAFC 0%, #FFFFFF 100%);
+            position: relative;
+            overflow: hidden;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 102, 255, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 212, 170, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translate(0, 0) scale(1);
+                opacity: 0.4;
+            }
+            25% { 
+                transform: translate(-30px, 30px) scale(1.05);
+                opacity: 0.5;
+            }
+            50% { 
+                transform: translate(0, 60px) scale(1);
+                opacity: 0.4;
+            }
+            75% { 
+                transform: translate(30px, 30px) scale(1.05);
+                opacity: 0.5;
+            }
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-container::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 1000px;
+            height: 200px;
+            background-image: 
+                linear-gradient(rgba(0, 102, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 102, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 102, 255, 0.1);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+        }
+
+        .hero-content h1 {
+            animation: fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
+        }
+
+        .hero-content p {
+            animation: fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.6s both;
+        }
+
+        .hero-buttons {
+            animation: fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.8s both;
+        }
+
+        .hero-decoration {
+            animation: fadeInScale 1.2s cubic-bezier(0.4, 0, 0.2, 1) 1s both;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 0.4;
+                transform: scale(1);
+            }
+        }
+
+        /* Decorative Elements */
+        .hero-decoration {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        .deco-1 {
+            top: 15%;
+            left: 10%;
+            width: 80px;
+            height: 80px;
+            border: 3px solid rgba(0, 102, 255, 0.2);
+            border-radius: 50%;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .deco-2 {
+            top: 25%;
+            right: 8%;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 212, 170, 0.1));
+            border-radius: 12px;
+            transform: rotate(25deg);
+            animation: float 20s ease-in-out infinite reverse;
+        }
+
+        .deco-3 {
+            bottom: 20%;
+            left: 8%;
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(0, 212, 170, 0.2);
+            border-radius: 12px;
+            transform: rotate(45deg);
+            animation: float 18s ease-in-out infinite;
+        }
+
+        .deco-4 {
+            bottom: 30%;
+            right: 12%;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.15), rgba(0, 102, 255, 0.1));
+            border-radius: 50%;
+            animation: float 22s ease-in-out infinite reverse;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1::before,
+        .hero-content h1::after {
+            content: '';
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0.2;
+        }
+
+        .hero-content h1::before {
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+        }
+
+        .hero-content h1::after {
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+        }
+
+        .hero-content .highlight {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--text-medium);
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-image {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+
+        /* Trust Badges */
+        .trust-section {
+            padding: 2rem 2rem 0;
+            text-align: center;
+        }
+
+        .trust-text {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .trust-logos {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            opacity: 0.6;
+        }
+
+        .trust-logo {
+            height: 32px;
+            color: var(--text-medium);
+            font-weight: 600;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(0, 102, 255, 0.1);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .service-card-featured {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+            border: 2px solid var(--primary);
+            box-shadow: 0 8px 30px rgba(0, 102, 255, 0.15);
+            transform: scale(1.02);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 6px 20px rgba(0, 102, 255, 0.4);
+            }
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 12px;
+            opacity: 0;
+            box-shadow: 0 20px 40px rgba(0, 102, 255, 0.15);
+            transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+        }
+
+        .service-card-featured:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 15px 50px rgba(0, 102, 255, 0.25);
+        }
+
+        .service-card:hover::after {
+            opacity: 1;
+        }
+
+        .service-features li strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 212, 170, 0.1));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.2), rgba(0, 212, 170, 0.2));
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .service-card p {
+            color: var(--text-medium);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .service-features {
+            list-style: none;
+        }
+
+        .service-features li {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        /* Process Section */
+        .process {
+            padding: 6rem 2rem;
+            background: var(--bg-light);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .process-step:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            width: 64px;
+            height: 64px;
+            background: white;
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 auto 1.5rem;
+            position: relative;
+            z-index: 1;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .step-number::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+
+        .process-step:hover .step-number {
+            transform: scale(1.15);
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.3);
+        }
+
+        .process-step:hover .step-number::before {
+            opacity: 0.2;
+        }
+
+        .process-step::after {
+            content: '';
+            position: absolute;
+            top: 32px;
+            left: 50%;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), transparent);
+            z-index: 0;
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        .process-step h4 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .process-step p {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 6rem 2rem;
+            background: var(--text-dark);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefits::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 212, 170, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .benefits .section-tag {
+            background: rgba(0, 212, 170, 0.2);
+            color: var(--secondary);
+        }
+
+        .benefits .section-title,
+        .benefits .section-subtitle {
+            color: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .benefit-card:hover::before {
+            left: 100%;
+        }
+
+        .benefit-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-8px);
+            border-color: var(--secondary);
+            box-shadow: 0 15px 40px rgba(0, 212, 170, 0.2);
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .benefit-card:hover .benefit-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .benefit-card h4 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: white;
+        }
+
+        .benefit-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #5B5FFF 0%, #4D51E8 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .cta-content p {
+            font-size: 1.125rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        .btn-cta-large {
+            background: white;
+            color: #5B5FFF;
+            padding: 1rem 3rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.125rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-cta-large::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(91, 95, 255, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-cta-large:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .btn-cta-large:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-cta-large:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .cta-disclaimer {
+            margin-top: 2rem;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Partners Section */
+        .partners-section {
+            padding: 4rem 2rem;
+            background: var(--text-dark);
+            overflow: hidden;
+        }
+
+        .partners-title {
+            text-align: center;
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 3rem;
+        }
+
+        .partners-slider {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .partners-track {
+            display: flex;
+            gap: 4rem;
+            animation: scroll 30s linear infinite;
+        }
+
+        .partner-logo {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-placeholder {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem 3rem;
+            border-radius: 8px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .partners-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Contact Form Section */
+        .contact-section {
+            padding: 6rem 2rem;
+            background: var(--bg-light);
+        }
+
+        .contact-form-redesign {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--bg-light);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            line-height: 1.6;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 1.25rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Mobile Navigation */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1001;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 27, 46, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mobile-nav.active {
+            display: flex;
+            opacity: 1;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            text-align: center;
+            width: 100%;
+        }
+
+        .mobile-nav-links li {
+            margin: 1.5rem 0;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .mobile-nav.active .mobile-nav-links li {
+            animation: slideInMobile 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .mobile-nav.active .mobile-nav-links li:nth-child(1) { animation-delay: 0.1s; }
+        .mobile-nav.active .mobile-nav-links li:nth-child(2) { animation-delay: 0.2s; }
+        .mobile-nav.active .mobile-nav-links li:nth-child(3) { animation-delay: 0.3s; }
+        .mobile-nav.active .mobile-nav-links li:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideInMobile {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mobile-nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 1rem;
+            display: block;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mobile-nav-links a:active {
+            transform: scale(0.95);
+        }
+
+        .mobile-cta {
+            margin-top: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .mobile-nav.active .mobile-cta {
+            animation: slideInMobile 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards;
+        }
+
+        .mobile-cta-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.75rem;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        /* Responsive - Tablet */
+        @media (max-width: 1024px) {
+            .nav-container {
+                padding: 1.25rem 2rem;
+            }
+
+            .hero {
+                padding: 4rem 2rem;
+                min-height: 60vh;
+            }
+
+            .hero-content h1 {
+                font-size: 2.75rem;
+            }
+
+            .hero-content p {
+                font-size: 1.125rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .services,
+            .process,
+            .benefits,
+            .cta-section,
+            .contact-section {
+                padding: 5rem 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .service-card-featured {
+                grid-column: span 2;
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .process-step::after {
+                display: none;
+            }
+
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Responsive - Mobile */
+        @media (max-width: 768px) {
+            /* Mobile Navigation */
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-container {
+                padding: 1rem 1.5rem;
+            }
+
+            .logo {
+                font-size: 1.25rem;
+            }
+
+            .logo-icon {
+                width: 28px;
+                height: 28px;
+            }
+
+            /* Hero Section - Mobile Optimized */
+            .hero {
+                margin-top: 60px;
+                padding: 3rem 1.5rem;
+                min-height: auto;
+            }
+
+            .hero-badge {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+                margin-bottom: 1.25rem;
+                line-height: 1.2;
+            }
+
+            .hero-content h1::before,
+            .hero-content h1::after {
+                width: 60px;
+            }
+
+            .hero-content h1::after {
+                width: 80px;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+                line-height: 1.6;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                padding: 0.85rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                width: 100%;
+            }
+
+            /* Decorative elements - reduce on mobile */
+            .hero-decoration {
+                opacity: 0.2;
+            }
+
+            .deco-1,
+            .deco-4 {
+                display: none;
+            }
+
+            .deco-2 {
+                width: 40px;
+                height: 40px;
+            }
+
+            .deco-3 {
+                width: 35px;
+                height: 35px;
+            }
+
+            /* Sections - Mobile Spacing */
+            .services,
+            .process,
+            .benefits,
+            .cta-section,
+            .contact-section,
+            .partners-section {
+                padding: 3.5rem 1.5rem;
+            }
+
+            /* Section Headers */
+            .section-header {
+                margin-bottom: 2.5rem;
+            }
+
+            .section-tag {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+                margin-bottom: 1rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+            }
+
+            /* Services Grid - Single Column */
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .service-card,
+            .service-card-featured {
+                padding: 1.75rem;
+                transform: scale(1);
+            }
+
+            .service-card-featured {
+                grid-column: span 1;
+            }
+
+            .featured-badge {
+                font-size: 0.7rem;
+                padding: 0.3rem 0.8rem;
+                top: -10px;
+                right: 15px;
+            }
+
+            .service-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 1.3rem;
+                margin-bottom: 1.25rem;
+            }
+
+            .service-card h3 {
+                font-size: 1.15rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .service-card p {
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+
+            .service-features li {
+                font-size: 0.85rem;
+                padding: 0.35rem 0;
+                padding-left: 1.25rem;
+            }
+
+            /* Process Section - Mobile */
+            .process-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .process-step::after {
+                display: none;
+            }
+
+            .step-number {
+                width: 56px;
+                height: 56px;
+                font-size: 1.3rem;
+                margin-bottom: 1.25rem;
+            }
+
+            .process-step h4 {
+                font-size: 1.1rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .process-step p {
+                font-size: 0.875rem;
+            }
+
+            /* Benefits Grid - Mobile */
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .benefit-card {
+                padding: 1.75rem;
+            }
+
+            .benefit-icon {
+                font-size: 1.75rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .benefit-card h4 {
+                font-size: 1.1rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .benefit-card p {
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+
+            /* CTA Section - Mobile */
+            .cta-content h2 {
+                font-size: 1.75rem;
+                margin-bottom: 1.25rem;
+                line-height: 1.2;
+            }
+
+            .cta-content p {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .btn-cta-large {
+                width: 100%;
+                padding: 1rem 2rem;
+                font-size: 1.05rem;
+            }
+
+            .cta-disclaimer {
+                font-size: 0.875rem;
+                margin-top: 1.5rem;
+            }
+
+            /* Partners Section - Mobile */
+            .partners-section {
+                padding: 3rem 0;
+            }
+
+            .partners-title {
+                font-size: 1.1rem;
+                margin-bottom: 2rem;
+                padding: 0 1.5rem;
+            }
+
+            .partners-track {
+                gap: 2rem;
+            }
+
+            .logo-placeholder {
+                padding: 1rem 2rem;
+                font-size: 0.8rem;
+            }
+
+            /* Contact Form - Mobile */
+            .contact-form-redesign {
+                padding: 2rem 1.5rem;
+            }
+
+            .form-group {
+                margin-bottom: 1.25rem;
+            }
+
+            .form-group label {
+                font-size: 0.875rem;
+                margin-bottom: 0.4rem;
+            }
+
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                padding: 0.8rem 0.9rem;
+                font-size: 16px !important;
+            }
+
+            .form-group textarea {
+                min-height: 100px;
+            }
+
+            /* Footer - Mobile */
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .footer-brand h3 {
+                font-size: 1.5rem;
+            }
+
+            .footer-brand p {
+                font-size: 0.875rem;
+            }
+
+            .footer-section h4 {
+                font-size: 0.9rem;
+                margin-bottom: 1rem;
+            }
+
+            .footer-links a {
+                font-size: 0.85rem;
+            }
+
+            .footer-bottom {
+                font-size: 0.8rem;
+                padding-top: 1.5rem;
+            }
+
+            /* Touch-friendly improvements */
+            a, button, .service-card, .benefit-card, .process-step {
+                -webkit-tap-highlight-color: rgba(0, 102, 255, 0.1);
+            }
+        }
+
+        /* Responsive - Small Mobile (iPhone SE, etc.) */
+        @media (max-width: 375px) {
+            .hero-content h1 {
+                font-size: 1.75rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .service-card,
+            .benefit-card {
+                padding: 1.5rem;
+            }
+
+            .btn-primary,
+            .btn-cta-large {
+                padding: 0.875rem 1.25rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Staggered animations for multiple elements */
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .benefit-card:nth-child(1) { animation-delay: 0.1s; }
+        .benefit-card:nth-child(2) { animation-delay: 0.2s; }
+        .benefit-card:nth-child(3) { animation-delay: 0.3s; }
+        .benefit-card:nth-child(4) { animation-delay: 0.4s; }
+        .benefit-card:nth-child(5) { animation-delay: 0.5s; }
+        .benefit-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .process-step:nth-child(1) { animation-delay: 0.1s; }
+        .process-step:nth-child(2) { animation-delay: 0.2s; }
+        .process-step:nth-child(3) { animation-delay: 0.3s; }
+        .process-step:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <!-- SVG Gradient Definition -->
+    <svg width="0" height="0" style="position: absolute;">
+        <defs>
+            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#0066FF;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#00D4AA;stop-opacity:1" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                ImmoDigital Pro
+            </div>
+            <ul class="nav-links">
+                <li><a href="#leistungen">Leistungen</a></li>
+                <li><a href="#prozess">Prozess</a></li>
+                <li><a href="#vorteile">Vorteile</a></li>
+                <li style="display: flex; flex-direction: column; align-items: center; gap: 0.25rem;">
+                    <a href="#kontakt" class="btn-primary">Kostenlos beraten lassen</a>
+                    <span style="font-size: 0.75rem; color: var(--text-light); font-weight: 500;">1 Std. Beratung kostenfrei</span>
+                </li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+                ☰
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav" onclick="closeMobileMenu(event)">
+        <ul class="mobile-nav-links">
+            <li><a href="#leistungen" onclick="closeMobileMenu()">Leistungen</a></li>
+            <li><a href="#prozess" onclick="closeMobileMenu()">Prozess</a></li>
+            <li><a href="#vorteile" onclick="closeMobileMenu()">Vorteile</a></li>
+        </ul>
+        <div class="mobile-cta">
+            <a href="#kontakt" class="btn-primary" onclick="closeMobileMenu()">Kostenlos beraten lassen</a>
+            <p class="mobile-cta-text">1 Std. Beratung kostenfrei</p>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Decorative Elements -->
+        <div class="hero-decoration deco-1"></div>
+        <div class="hero-decoration deco-2"></div>
+        <div class="hero-decoration deco-3"></div>
+        <div class="hero-decoration deco-4"></div>
+        
+        <div class="hero-container">
+            <div class="hero-content fade-in">
+                <div class="hero-badge">
+                    ✨ KI-gestützte Prozessautomatisierung
+                </div>
+                <h1>
+                    <span class="highlight">Digitalisierung</span> für die Immobilienwirtschaft
+                </h1>
+                <p>Transformieren Sie Ihre Verwaltungsprozesse durch intelligente Automatisierung. Effizienter arbeiten, Kosten senken, Zeit gewinnen.</p>
+                <div class="hero-buttons">
+                    <a href="#kontakt" class="btn-primary">Kostenlos beraten lassen</a>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">
+                    ✓ 1 Stunde kostenfreie Erstberatung
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="leistungen">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Unsere Leistungen</span>
+                <h2 class="section-title">Maßgeschneiderte Digitalisierungslösungen</h2>
+                <p class="section-subtitle">Von der Analyse bis zur Implementierung – wir begleiten Sie auf dem Weg zur digitalen Immobilienverwaltung</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Prozessanalyse & Beratung</h3>
+                    <p>Wir analysieren Ihre bestehenden Prozesse und entwickeln gemeinsam mit Ihnen eine maßgeschneiderte Digitalisierungsstrategie – modular, effizient und auf Ihre Bedürfnisse zugeschnitten.</p>
+                    <ul class="service-features">
+                        <li>Detaillierte Prozessaufnahme und Schwachstellenanalyse</li>
+                        <li>Identifikation von Automatisierungspotenzialen</li>
+                        <li>Entwicklung modularer Lösungskonzepte</li>
+                        <li>ROI-Berechnung und Wirtschaftlichkeitsanalyse</li>
+                        <li>Roadmap für schrittweise Implementierung</li>
+                    </ul>
+                </div>
+
+                <div class="service-card service-card-featured">
+                    <div class="featured-badge">⭐ Beliebt</div>
+                    <div class="service-icon">⚙️</div>
+                    <h3>Prozessautomatisierung</h3>
+                    <p>Intelligente Automatisierung Ihrer wiederkehrenden Aufgaben – von der E-Mail-Verwaltung bis zur Belegverarbeitung. Sparen Sie Zeit und Kosten durch smarte Automatisierung.</p>
+                    <ul class="service-features">
+                        <li><strong>Automatisierte Erstellung von Vermietungsunterlagen</strong></li>
+                        <li>Intelligente E-Mail-Sortierung und -Klassifizierung</li>
+                        <li>Automatische Belegverarbeitung</li>
+                        <li>Automatische Beantwortung von Standardanfragen</li>
+                        <li>Mängelanzeigen-Klassifizierung und -Weiterleitung</li>
+                        <li>Dokumenten-Extraktion (automatisches Auslesen von Rechnungsdaten)</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔗</div>
+                    <h3>Systemintegration</h3>
+                    <p>Nahtlose Verbindung Ihrer bestehenden Tools und Systeme. Cloud-Dokumentenmanagement und strukturierte Ablage für maximale Effizienz und Übersichtlichkeit.</p>
+                    <ul class="service-features">
+                        <li>Cloud-Dokumentenmanagement (OneDrive/SharePoint)</li>
+                        <li>Automatische strukturierte Ablage von Dokumenten</li>
+                        <li>Integration in bestehende Excel-basierte Prozesse</li>
+                        <li>Schnittstellen zu Verwaltungssoftware</li>
+                        <li>Synchronisation zwischen verschiedenen Systemen</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="prozess">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Unser Vorgehen</span>
+                <h2 class="section-title">In 4 Schritten zur Digitalisierung</h2>
+                <p class="section-subtitle">Strukturiert, transparent und auf Ihre individuellen Bedürfnisse zugeschnitten</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h4>Analyse</h4>
+                    <p>Erfassung Ihrer Prozesse und Identifikation von Optimierungspotenzialen</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h4>Konzeption</h4>
+                    <p>Entwicklung einer maßgeschneiderten Digitalisierungsstrategie</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h4>Umsetzung</h4>
+                    <p>Agile Implementierung mit regelmäßigem Feedback</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h4>Optimierung</h4>
+                    <p>Kontinuierliche Verbesserung und Anpassung</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="vorteile">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Ihre Vorteile</span>
+                <h2 class="section-title">Warum ImmoDigital Pro?</h2>
+                <p class="section-subtitle">Profitieren Sie von unserer Expertise in der Immobilienwirtschaft</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🧩</div>
+                    <h4>Modular statt Monolith</h4>
+                    <p>Sie zahlen nur für die Module, die Sie wirklich benötigen. Keine überladene Software mit ungenutzten Funktionen – nur das, was Ihren Prozessen echten Mehrwert bringt.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📊</div>
+                    <h4>Excel-basiert</h4>
+                    <p>Nutzen Sie das vorhandene Know-how Ihres Teams. Keine aufwendige Schulung für neue Software nötig – unsere Lösungen bauen auf Excel auf, das Sie bereits kennen.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h4>Schnelle Implementierung</h4>
+                    <p>Wochen statt Monate – im Gegensatz zu komplexen ERP-Systemen sind unsere Lösungen in kurzer Zeit einsatzbereit. Schneller ROI durch agile Umsetzung.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h4>Kosteneffizient</h4>
+                    <p>Einmalkosten statt monatlicher SaaS-Gebühren. Keine versteckten Kosten, keine langfristigen Abo-Verpflichtungen – Sie behalten die volle Kostenkontrolle.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h4>Maßgeschneidert</h4>
+                    <p>Jede Lösung wird individuell auf Ihre spezifischen Prozesse und Anforderungen angepasst. Keine Standard-Lösung von der Stange, sondern perfekt auf Sie zugeschnitten.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔒</div>
+                    <h4>Ihre Daten, Ihre Kontrolle</h4>
+                    <p>Alle Lösungen laufen in Ihrer eigenen Cloud-Umgebung. Maximale Datensicherheit und volle Kontrolle über Ihre sensiblen Verwaltungsdaten.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="kontakt">
+        <div class="cta-content">
+            <h2>Bereit, Ihre Immobilienverwaltung effizienter zu gestalten?</h2>
+            <p>Vereinbaren Sie ein Gespräch und erfahren Sie, wie wir Sie dabei unterstützen können, Zeit zu sparen, Kosten zu senken und Ihre Abläufe zu verbessern.</p>
+            
+            <a href="#kontakt-form" class="btn-cta-large">Gespräch vereinbaren</a>
+            
+            <p class="cta-disclaimer">Unverbindlich und kostenlos: ein 1-stündiges Gespräch.</p>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners-section">
+        <div class="container">
+            <h3 class="partners-title">Unternehmen, die uns vertrauen</h3>
+            <div class="partners-slider">
+                <div class="partners-track">
+                    <div class="partner-logo">
+                        <div class="logo-placeholder">Partner 1</div>
+                    </div>
+                    <div class="partner-logo">
+                        <div class="logo-placeholder">Partner 2</div>
+                    </div>
+                    <div class="partner-logo">
+                        <div class="logo-placeholder">Partner 3</div>
+                    </div>
+                    <div class="partner-logo">
+                        <div class="logo-placeholder">Partner 4</div>
+                    </div>
+                    <div class="partner-logo">
+                        <div class="logo-placeholder">Partner 5</div>
+                    </div>
+                    <div class="partner-logo">
+                        <div class="logo-placeholder">Partner 6</div>
+                    </div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="partner-logo">
+                        <div class="logo-placeholder">Partner 1</div>
+                    </div>
+                    <div class="partner-logo">
+                        <div class="logo-placeholder">Partner 2</div>
+                    </div>
+                    <div class="partner-logo">
+                        <div class="logo-placeholder">Partner 3</div>
+                    </div>
+                    <div class="partner-logo">
+                        <div class="logo-placeholder">Partner 4</div>
+                    </div>
+                    <div class="partner-logo">
+                        <div class="logo-placeholder">Partner 5</div>
+                    </div>
+                    <div class="partner-logo">
+                        <div class="logo-placeholder">Partner 6</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-section" id="kontakt-form">
+        <div class="container">
+            <form class="contact-form-redesign" action="https://formspree.io/f/xdkownrl" method="POST">
+                <div class="form-group">
+                    <label for="name">Name / Unternehmen*</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-Mail*</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefon</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                <div class="form-group">
+                    <label for="interest">Interesse an</label>
+                    <select id="interest" name="interest">
+                        <option value="">Bitte auswählen</option>
+                        <option value="beratung">Prozessanalyse & Beratung</option>
+                        <option value="automation">Prozessautomatisierung</option>
+                        <option value="integration">Systemintegration</option>
+                        <option value="email">Intelligente E-Mail-Verwaltung</option>
+                        <option value="dokumente">Dokumentenautomatisierung</option>
+                        <option value="alle">Gesamtpaket / Beratung zu allen Themen</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Ihre Nachricht</label>
+                    <textarea id="message" name="message" rows="4"></textarea>
+                </div>
+                <!-- Hidden field for your email notification -->
+                <input type="hidden" name="_replyto" value="talip.akdas@yahoo.de">
+                <input type="hidden" name="_subject" value="Neue Kontaktanfrage von ImmoDigital Pro Website">
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 1rem;">Beratungsgespräch anfragen</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>ImmoDigital Pro</h3>
+                <p>Ihr Partner für Digitalisierung und Prozessautomatisierung in der Immobilienwirtschaft. Wir verwandeln Ihre Vision von effizienten, digitalen Prozessen in Realität.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Leistungen</h4>
+                <ul class="footer-links">
+                    <li><a href="#leistungen">Prozessanalyse & Beratung</a></li>
+                    <li><a href="#leistungen">Prozessautomatisierung</a></li>
+                    <li><a href="#leistungen">Systemintegration</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Unternehmen</h4>
+                <ul class="footer-links">
+                    <li><a href="#prozess">Unser Prozess</a></li>
+                    <li><a href="#vorteile">Vorteile</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                    <li><a href="#">Referenzen</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Rechtliches</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Impressum</a></li>
+                    <li><a href="#">Datenschutz</a></li>
+                    <li><a href="#">AGB</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ImmoDigital Pro. Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Functions
+        function toggleMobileMenu() {
+            const mobileNav = document.getElementById('mobileNav');
+            const body = document.body;
+            
+            if (mobileNav.classList.contains('active')) {
+                mobileNav.classList.remove('active');
+                body.style.overflow = '';
+            } else {
+                mobileNav.classList.add('active');
+                body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeMobileMenu(event) {
+            const mobileNav = document.getElementById('mobileNav');
+            const body = document.body;
+            
+            // Close if clicking on background or link
+            if (!event || event.target === mobileNav || event.target.tagName === 'A') {
+                mobileNav.classList.remove('active');
+                body.style.overflow = '';
+            }
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .benefit-card, .process-step').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px)';
+            el.style.transition = `opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.1}s, transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.1}s`;
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
